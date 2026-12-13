@@ -20,8 +20,8 @@ body{font-family:'Special Gothic',Helvetica,Arial,sans-serif;background:var(--ne
 .logo{width:min(78vw,760px);height:auto}
 
 .testo{background:var(--carta);color:var(--testo);padding:clamp(72px,14vh,160px) 24px}
-.testo div{max-width:34em;margin:0 auto;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.55}
-.testo p+p{margin-top:1em}
+.testo div{max-width:34em;margin:0 auto;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.3}
+.testo p+p{margin-top:0}
 
 .pillole{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .pillola{min-width:200px;padding:18px 34px;border:0;border-radius:999px;color:var(--bianco);text-decoration:none;
@@ -45,7 +45,7 @@ body{font-family:'Special Gothic',Helvetica,Arial,sans-serif;background:var(--ne
 <main class="testo">
   <div>
     <p>In&nbsp;vista della prossima edizione del&nbsp;festival, ZERONEGATIVO ricerca un/a&nbsp;copywriter, un/a&nbsp;light designer e&nbsp;uno/a&nbsp;scouter da&nbsp;coinvolgere nella progettazione e&nbsp;realizzazione del&nbsp;programma.</p>
-    <p>La&nbsp;call è&nbsp;rivolta a&nbsp;professionisti interessati a&nbsp;contribuire al&nbsp;progetto attraverso le&nbsp;proprie competenze ed&nbsp;esperienze.</p>
+    <p>La&nbsp;call è&nbsp;rivolta a&nbsp;professionisti interessati a&nbsp;contribuire al&nbsp;progetto attraverso le&nbsp;proprie competenze ed&nbsp;esperienze. La&nbsp;collaborazione è&nbsp;a&nbsp;base volontaria.</p>
     <p>Gli&nbsp;interessati sono invitati a&nbsp;presentare la&nbsp;propria candidatura compilando il&nbsp;form sottostante.</p>
   </div>
 </main>
@@ -64,9 +64,9 @@ body{font-family:'Special Gothic',Helvetica,Arial,sans-serif;background:var(--ne
 <script>
 // INCOLLA QUI I LINK DEI TRE GOOGLE FORM, tra le virgolette
 const FORM = {
-  copywriter: "",
-  light: "",
-  scouter: ""
+  copywriter: "https://docs.google.com/forms/d/e/1FAIpQLSeanU-SRNThEu5bm0UQujTG3fUfbaL4ZWewRJogqx0EF0q6dA/viewform?usp=publish-editor",
+  light: "https://docs.google.com/forms/d/e/1FAIpQLSfRS21TU3jEju-VuZkVa_l2QyYu_xdyZoah3ixxWTYuIUIPyQ/viewform?usp=publish-editor",
+  scouter: "https://docs.google.com/forms/d/e/1FAIpQLSeDaLzLwWwXRG0jEr6zKHsObJb0ekOw6KxkGI5IAcIoSEGDTQ/viewform?usp=publish-editor"
 };
 
 document.querySelectorAll('.pillola').forEach(a => {
