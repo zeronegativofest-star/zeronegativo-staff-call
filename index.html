@@ -12,7 +12,7 @@ body{font-family:'Special Gothic',Helvetica,Arial,sans-serif;background:var(--ne
 
 .video{position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(120% 90% at 30% 20%,#3d4a3a,#141a15 55%,#000)}
-.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video video,.video canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
 .sopra{position:relative;z-index:1;width:100%;padding:24px;display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center}
 
@@ -25,7 +25,7 @@ body{font-family:'Special Gothic',Helvetica,Arial,sans-serif;background:var(--ne
 
 .pillole{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .pillola{min-width:200px;padding:18px 34px;border:0;border-radius:999px;color:var(--bianco);text-decoration:none;
-  font-size:1.15rem;font-weight:500;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.08);transition:background .2s,color .2s}
+  font-size:1.15rem;font-weight:500;background:rgba(255,255,255,.08);transition:background .2s,color .2s}
 .video video::-webkit-media-controls,.video video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .pillola:hover,.pillola:focus-visible{background:var(--bianco);color:var(--nero)}
 .pillola:focus-visible{outline:3px solid var(--bianco);outline-offset:4px}
@@ -51,7 +51,7 @@ body{font-family:'Special Gothic',Helvetica,Arial,sans-serif;background:var(--ne
 </main>
 
 <section class="video" id="candidature" aria-label="Candidature">
-  <video src="video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+  <canvas aria-hidden="true"></canvas>
   <div class="sopra">
     <nav class="pillole">
       <a class="pillola" data-call="copywriter" href="#candidature">copywriter</a>
@@ -76,11 +76,29 @@ document.querySelectorAll('.pillola').forEach(a => {
 
 // il video deve partire da solo, anche su telefono
 const video = document.querySelectorAll('video');
-const avvia = () => video.forEach(v => { if (v.paused) v.play().catch(() => {}); });
+const avvia = () => video.forEach(v => { if (v.paused && !v.dataset.fuori) v.play().catch(() => {}); });
 video.forEach(v => { v.muted = v.defaultMuted = true; v.addEventListener('canplay', avvia); });
+// gira solo il video visibile sullo schermo: la pagina è più fluida
+const osserva = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { delete v.dataset.fuori; avvia(); } else { v.dataset.fuori = '1'; v.pause(); }
+}));
+video.forEach(v => osserva.observe(v));
 avvia();
 ['touchstart','click','scroll'].forEach(e => addEventListener(e, avvia, {passive:true}));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) avvia(); });
+// sezione in basso: un fotogramma fermo preso dal video in alto
+const fermo = document.querySelector('canvas');
+const primo = video[0];
+const cattura = () => {
+  if (!primo.videoWidth) return;
+  fermo.width = primo.videoWidth; fermo.height = primo.videoHeight;
+  fermo.getContext('2d').drawImage(primo, 0, 0);
+};
+primo.addEventListener('loadeddata', cattura, {once:true});
+primo.addEventListener('timeupdate', function scatta() {
+  if (primo.currentTime > 1) { cattura(); primo.removeEventListener('timeupdate', scatta); }
+});
 </script>
 </body>
 </html>
